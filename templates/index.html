@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Password Generator</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f2f2f2;
+text-align:center;
+margin-top:100px;
+}
+
+.container{
+background:white;
+width:350px;
+margin:auto;
+padding:30px;
+border-radius:10px;
+box-shadow:0px 0px 10px gray;
+}
+
+button{
+padding:10px;
+background:blue;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+input{
+padding:8px;
+}
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#4facfe,#00f2fe);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:15px;
+width:350px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+margin-bottom:20px;
+}
+
+input[type="number"]{
+width:80%;
+padding:10px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px 20px;
+background:#4facfe;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#00c6ff;
+}
+
+#passwordBox{
+width:90%;
+padding:10px;
+margin-top:10px;
+border-radius:8px;
+border:1px solid #ccc;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Password Generator</h2>
+
+<form method="POST">
+
+<label>Password Length</label><br>
+<input type="number" name="length" required>
+
+<br><br>
+
+<input type="checkbox" name="numbers"> Include Numbers<br>
+<input type="checkbox" name="symbols"> Include Symbols<br><br>
+
+<button type="submit">Generate Password</button>
+
+</form>
+
+{% if password %}
+
+<h3>Your Password</h3>
+
+<input type="text" value="{{ password }}" id="passwordBox" readonly>
+<p id="strengthText"></p
+
+<br><br>
+
+<button onclick="copyPassword()">Copy Password</button>
+
+{% endif %}
+
+</div>
+
+<script>
+
+
+
+function copyPassword(){
+
+var copyText = document.getElementById("passwordBox");
+
+copyText.select();
+
+document.execCommand("copy");
+
+alert("Password Copied!");
+
+checkStrength();
+
+}
+
+function checkStrength(){
+
+var password = document.getElementById("passwordBox").value;
+
+var strengthText = document.getElementById("strengthText");
+
+if(password.length < 6){
+
+strengthText.innerHTML = "Strength: Weak";
+
+}
+
+else if(password.length < 10){
+
+strengthText.innerHTML = "Strength: Medium";
+
+}
+
+else{
+
+strengthText.innerHTML = "Strength: Strong";
+
+}
+
+}
+
+window.onload = checkStrength;
+
+
+
+</script>
+
+</body>
+
+</html>
